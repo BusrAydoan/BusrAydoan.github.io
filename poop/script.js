@@ -45,6 +45,7 @@ const $ = s => document.querySelector(s);
 const root = document.documentElement;
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 let idleTimer;
+let hoveredTarget = null;
 
 /* menu (keyboard + mobile outside-click) */
 const burger = $('#burger'), menu = $('#menu');
@@ -107,6 +108,8 @@ function look(dx,dy){
   iris.setAttribute('transform','translate('+pupilX+' '+pupilY+')');
 }
 document.addEventListener('pointermove',e=>{
+  const target = e.target?.closest?.('.proj, .fc') || null;
+  hoveredTarget = target;
   if(reduce) return;
   const r = $('.eye').getBoundingClientRect();
   const a = Math.atan2(e.clientY-(r.top+r.height/2), e.clientX-(r.left+r.width/2));
@@ -120,28 +123,19 @@ document.addEventListener('focusin',e=>{
   }
 });
 
-/* fun facts: flash cards (native button click/Enter/Space) */
+/* fun facts: flash cards (Agency: the visitor flips them) */
 function setFlip(b,on){
-  b.classList.toggle('on',on);
-  b.setAttribute('aria-pressed',String(on));
-  b.querySelector('.front').setAttribute('aria-hidden',String(on));
-  b.querySelector('.back').setAttribute('aria-hidden',String(!on));
+  b.classList.toggle('on',on); b.setAttribute('aria-pressed',on);
+  b.querySelector('.front').setAttribute('aria-hidden',on); b.querySelector('.back').setAttribute('aria-hidden',!on);
 }
 $('#deck').innerHTML = FACTS.map((f,i)=>
   '<div class="cardwrap" style="--tilt:'+TILTS[i%TILTS.length]+'deg"><button class="fc" type="button" aria-pressed="false" data-c="'+(i%3)+'">'
   +'<span class="face front"><span class="fq">'+f.q+'</span><span class="hint">Tap to flip or click O </span></span>'
   +'<span class="face back" aria-hidden="true"><span class="fa">'+f.a+'</span></span></button></div>').join('');
-
-document.querySelectorAll('.fc').forEach(b=>{
-  b.addEventListener('click',()=>{
-    setFlip(b,!b.classList.contains('on'));
-    poke();
-  });
-});
-
+document.querySelectorAll('.fc').forEach(b=>b.addEventListener('click',()=>{ setFlip(b,!b.classList.contains('on')); poke(); }));
 $('#flipAll').addEventListener('click',e=>{
   const on = e.currentTarget.getAttribute('aria-pressed')!=='true';
-  e.currentTarget.setAttribute('aria-pressed',String(on));
+  e.currentTarget.setAttribute('aria-pressed',on);
   document.querySelectorAll('.fc').forEach(b=>setFlip(b,on)); poke();
 });
 
@@ -186,27 +180,69 @@ function toggleMusic(){
 }
 $('#music').addEventListener('click',toggleMusic);
 
-/* header eye: click or press/click B to blink and say ouch */
-const logo = $('#logoEye'), bubble = $('#bubble'); let bubbleTimer;
-logo.addEventListener('click',()=>{
-  logo.classList.remove('blink'); void logo.offsetWidth; logo.classList.add('blink');
-  bubble.textContent = 'Ouch!!'; bubble.classList.add('show');
-  clearTimeout(bubbleTimer); bubbleTimer = setTimeout(()=>bubble.classList.remove('show'),BUBBLE_MS); poke();
-});
+/* eyes: blink and say ouch */
+const logo = $('#logoEye'), bubble = $('#bubble');
+const heroEye = $('#heroEye'), eyeSvg = $('.eye'), eyeBubble = $('#eyeBubble');
+let bubbleTimer, eyeTimer;
 
-/* hero eye: click or press/click B to blink and say ouch + Arrow keys to look around */
-const heroEye = $('#heroEye'), eyeSvg = $('.eye'), eyeBubble = $('#eyeBubble'); let eyeTimer;
-heroEye.addEventListener('click',()=>{
+function blinkEyes(){
+  logo.classList.remove('blink'); void logo.offsetWidth; logo.classList.add('blink');
   eyeSvg.classList.remove('blink'); void eyeSvg.getBoundingClientRect(); eyeSvg.classList.add('blink');
+}
+
+function showOuch(){
+  blinkEyes();
+  bubble.textContent = 'Ouch!!'; bubble.classList.add('show');
+  clearTimeout(bubbleTimer); bubbleTimer = setTimeout(()=>bubble.classList.remove('show'),BUBBLE_MS);
+
   eyeBubble.textContent = 'Ouch!!'; eyeBubble.classList.add('show');
-  clearTimeout(eyeTimer); eyeTimer = setTimeout(()=>eyeBubble.classList.remove('show'),BUBBLE_MS); poke();
-});
+  clearTimeout(eyeTimer); eyeTimer = setTimeout(()=>eyeBubble.classList.remove('show'),BUBBLE_MS);
+  poke();
+}
+
+logo.addEventListener('click',showOuch);
+heroEye.addEventListener('click',showOuch);
+
 heroEye.addEventListener('keydown',e=>{
   const step = 10;
   if(e.key==='ArrowLeft'){ e.preventDefault(); look(pupilX-step, pupilY); poke(); }
   else if(e.key==='ArrowRight'){ e.preventDefault(); look(pupilX+step, pupilY); poke(); }
   else if(e.key==='ArrowUp'){ e.preventDefault(); look(pupilX, pupilY-step); poke(); }
   else if(e.key==='ArrowDown'){ e.preventDefault(); look(pupilX, pupilY+step); poke(); }
+});
+
+/* open hovered (or focused) project folder or flash card when pressing "o" */
+function openHoveredOrFocused(){
+  const el = hoveredTarget || document.activeElement?.closest?.('.proj, .fc') || null;
+  if(!el) return false;
+  if(el.matches('.proj')){
+    window.open(el.href, '_blank', 'noopener');
+    poke();
+    return true;
+  }
+  if(el.matches('.fc')){
+    setFlip(el, !el.classList.contains('on'));
+    poke();
+    return true;
+  }
+  return false;
+}
+
+/* global shortcuts: "b" blinks the eye, "o" opens hovered folder/card */
+document.addEventListener('keydown',e=>{
+  if(e.metaKey || e.ctrlKey || e.altKey) return;
+  const tag = e.target?.tagName;
+  if(tag==='INPUT' || tag==='TEXTAREA' || tag==='SELECT' || e.target?.isContentEditable) return;
+
+  const k = e.key.toLowerCase();
+  if(k==='b'){
+    e.preventDefault();
+    blinkEyes();
+    poke();
+  } else if(k==='o'){
+    e.preventDefault();
+    openHoveredOrFocused();
+  }
 });
 
 /* projects with Splide (Agency + keyboard navigation) */
@@ -227,6 +263,7 @@ let order = PROJECTS.map((p,i)=>({...p,i}));
 let splide;
 const splideEl = $('.splide');
 
+function focusCurrentSlideLink(){
   const slide = splide.Components.Slides.getAt(splide.index);
   const link = slide?.slide.querySelector('.proj');
   if(link) link.focus({preventScroll:true});
