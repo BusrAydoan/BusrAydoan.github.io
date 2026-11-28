@@ -226,7 +226,7 @@ function art(i){
 let order = PROJECTS.map((p,i)=>({...p,i}));
 let splide;
 const splideEl = $('.splide');
-
+/* global shortcuts: "b" blinks the eye, "o" opens hovered folder/card */
 function focusCurrentSlideLink(){
   const slide = splide.Components.Slides.getAt(splide.index);
   const link = slide?.slide.querySelector('.proj');
