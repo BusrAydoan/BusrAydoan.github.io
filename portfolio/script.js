@@ -177,7 +177,7 @@ function toggleMusic(){
 }
 $('#music').addEventListener('click',toggleMusic);
 
-/* header eye: click or press Enter/Space to blink */
+/* header eye: click to blink */
 const logo = $('#logoEye'), bubble = $('#bubble'); let bubbleTimer;
 logo.addEventListener('click',()=>{
   logo.classList.remove('blink'); void logo.offsetWidth; logo.classList.add('blink');
@@ -185,7 +185,7 @@ logo.addEventListener('click',()=>{
   clearTimeout(bubbleTimer); bubbleTimer = setTimeout(()=>bubble.classList.remove('show'),BUBBLE_MS); poke();
 });
 
-/* hero eye: click/Enter/Space to blink + Arrow keys to look around */
+/* hero eye: click to blink + Arrow keys to look around */
 const heroEye = $('#heroEye'), eyeSvg = $('.eye'), eyeBubble = $('#eyeBubble'); let eyeTimer;
 heroEye.addEventListener('click',()=>{
   eyeSvg.classList.remove('blink'); void eyeSvg.getBoundingClientRect(); eyeSvg.classList.add('blink');
