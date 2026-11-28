@@ -228,7 +228,7 @@ function openHoveredOrFocused(){
   return false;
 }
 
-/* global shortcuts: "b" blinks the eye, "o" opens hovered folder/card */
+/* global shortcuts: " B " blinks the eye, " O " opens hovered folder/card */
 document.addEventListener('keydown',e=>{
   if(e.metaKey || e.ctrlKey || e.altKey) return;
   const tag = e.target?.tagName;
