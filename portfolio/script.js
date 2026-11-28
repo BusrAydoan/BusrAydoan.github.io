@@ -130,7 +130,7 @@ function setFlip(b,on){
 }
 $('#deck').innerHTML = FACTS.map((f,i)=>
   '<div class="cardwrap" style="--tilt:'+TILTS[i%TILTS.length]+'deg"><button class="fc" type="button" aria-pressed="false" data-c="'+(i%3)+'">'
-  +'<span class="face front"><span class="fq">'+f.q+'</span><span class="hint">Tap to flip or click O </span></span>'
+  +'<span class="face front"><span class="fq">'+f.q+'</span><span class="hint">Tap to flip </span></span>'
   +'<span class="face back" aria-hidden="true"><span class="fa">'+f.a+'</span></span></button></div>').join('');
 document.querySelectorAll('.fc').forEach(b=>b.addEventListener('click',()=>{ setFlip(b,!b.classList.contains('on')); poke(); }));
 $('#flipAll').addEventListener('click',e=>{
