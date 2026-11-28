@@ -12,8 +12,8 @@ const ROASTS = [
 ];
 const PUPIL_RANGE = 22;                  // how far the pupil can move (px in SVG)
 const THEMES = {
-  sun:   {pop:'#f6d737',pop2:'#b9a6f2'},
-  lilac: {pop:'#b9a6f2',pop2:'#f6d737'},
+  sun:   {pop:'#f6d737',pop2:'#f1fc9a'},
+  lilac: {pop:'#b9a6f2',pop2:'#ee90fb'},
   tomato:{pop:'#f3573a',pop2:'#f6d737'},
   coffee:{pop:'#c58a5a',pop2:'#f1ddc0'}
 };
@@ -129,7 +129,7 @@ function setFlip(b,on){
 }
 $('#deck').innerHTML = FACTS.map((f,i)=>
   '<div class="cardwrap" style="--tilt:'+TILTS[i%TILTS.length]+'deg"><button class="fc" type="button" aria-pressed="false" data-c="'+(i%3)+'">'
-  +'<span class="face front"><span class="fq">'+f.q+'</span><span class="hint">Tap or press Enter to flip</span></span>'
+  +'<span class="face front"><span class="fq">'+f.q+'</span><span class="hint">Tap to flip or click O </span></span>'
   +'<span class="face back" aria-hidden="true"><span class="fa">'+f.a+'</span></span></button></div>').join('');
 
 document.querySelectorAll('.fc').forEach(b=>{
