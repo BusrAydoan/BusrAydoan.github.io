@@ -87,8 +87,8 @@ const MOVIES = [
     year:'2001',
     enGenre:'Animation',
     trGenre:'Animasyon',
-    img:'images/IMG_3712_2.jpg',
-    fallbackImg:'images/IMG_3712.jpg'
+    img:'images/IMG_3712_2.JPG',
+    fallbackImg:'images/IMG_3712.JPG'
   },
   {
     id:'me-before-you',
