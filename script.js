@@ -88,7 +88,7 @@ const MOVIES = [
     enGenre:'Animation',
     trGenre:'Animasyon',
     img:'images/IMG_3712.JPG',
-    fallbackImg:'images/IMG_3712.JPG'
+  
   },
   {
     id:'me-before-you',
