@@ -87,7 +87,7 @@ const MOVIES = [
     year:'2001',
     enGenre:'Animation',
     trGenre:'Animasyon',
-    img:'images/IMG_3712_2.JPG',
+    img:'images/IMG_3712.JPG',
     fallbackImg:'images/IMG_3712.JPG'
   },
   {
