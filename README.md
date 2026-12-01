@@ -8,7 +8,7 @@ I made about 20 prototypes of this portfolio. The early ones had no Movies or ga
 
 **Reading 2: reciprocity.** Dubberly, Haque and Pangaro (2009) separate reaction, where a fixed transfer function turns input into output like an automatic door, from interaction, a closed loop in which the person sits inside the system and the response can change. I used this as a test. A button that only opens a menu is reaction, so I tried to build loops: the eye follows you, you adjust, and it answers again; Postcard Quest lets you design a card, earn a stamp and take the card away. Some parts remain simple reactions, and I accept that.
 
-**Credits:** site built with Claude (Anthropic) and Gemini (Google); Splide carousel; fonts via Google Fonts.
+**Credits:** site built with Claude (Anthropic) and Gemini (Google); Splide carousel: splidejs ; fonts via Google Fonts.
 
 ## References
 
