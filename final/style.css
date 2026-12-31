@@ -1,0 +1,373 @@
+body {
+    margin: 0;
+    overflow: hidden;
+    background: #0d1a20;
+    color: #f4f6f7;
+    font: 16px Overpass, sans-serif;
+    touch-action: none;
+    user-select: none
+}
+
+canvas {
+    display: block
+}
+
+div.p {
+    position: fixed;
+    background: #0d1a20d9;
+    padding: 10px 16px;
+    border-radius: 6px
+}
+
+#title {
+    left: 16px;
+    top: 16px;
+    max-width: 300px
+}
+
+h1 {
+    margin: 0 0 6px;
+    font-size: 34px;
+    line-height: 1
+}
+
+#say {
+    left: 50%;
+    transform: translateX(-50%);
+    top: 16px;
+    width: min(440px, 80vw);
+    text-align: center;
+    font-size: 18px
+}
+
+#title:not([hidden])~#say {
+    top: 170px
+}
+
+#menu {
+    left: 50%;
+    top: 45%;
+    transform: translate(-50%, -50%);
+    width: min(440px, 86vw);
+    max-height: 80vh;
+    overflow: auto;
+    z-index: 3
+}
+
+button {
+    font: 800 15px Overpass, sans-serif;
+    background: #ffd21f;
+    color: #0d1a20;
+    border: 0;
+    border-radius: 4px;
+    padding: 11px 14px;
+    margin: 3px;
+    cursor: pointer
+}
+
+button:focus-visible {
+    outline: 3px solid #fff
+}
+
+#bag {
+    position: fixed;
+    right: 10px;
+    bottom: 10px;
+    display: flex;
+    align-items: flex-end;
+    gap: 6px;
+    padding: 26px 10px 10px;
+    background: linear-gradient(#5d3b25, #3a2416);
+    border: 3px dashed #b98a5e;
+    border-radius: 10px 10px 30px 30px;
+    box-shadow: inset 0 22px 22px #0009, 0 8px 24px #0008
+}
+
+#bag button,
+#watch {
+    background: none;
+    color: #fff;
+    padding: 0;
+    margin: 0;
+    font-size: 12px
+}
+
+#bag button:hover,
+#watch:hover {
+    transform: translateY(-6px)
+}
+
+svg {
+    display: block;
+    filter: drop-shadow(0 4px 4px #000a)
+}
+
+#watch {
+    position: fixed;
+    left: 10px;
+    bottom: 10px
+}
+
+#satchel {
+    position: fixed;
+    right: 10px;
+    bottom: 10px;
+    background: none;
+    color: #fff
+}
+
+#bag {
+    left: 50%;
+    right: auto !important;
+    bottom: 110px !important;
+    transform: translateX(-50%) !important;
+    display: block !important;
+    width: min(440px, 94vw);
+    padding: 0 !important;
+    background: none !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    text-align: center;
+    z-index: 2
+}
+
+#bag[hidden] {
+    display: none !important
+}
+
+#bag svg {
+    width: 100%
+}
+
+g[data-i] {
+    cursor: pointer
+}
+
+g[data-i]:focus {
+    outline: none
+}
+
+.it {
+    transform-box: fill-box;
+    transform-origin: center;
+    transition: scale .12s
+}
+
+g[data-i]:hover .it,
+g[data-i]:focus .it {
+    scale: 1.22;
+    filter: drop-shadow(0 0 3px #fff) drop-shadow(0 0 8px #ffd21f)
+}
+
+#pick {
+    font-weight: 800;
+    color: #ffd21f;
+    text-shadow: 0 1px 4px #000
+}
+
+#watch,
+#satchel,
+#mood,
+#say,
+#menu {
+    z-index: 2
+}
+
+#shop {
+    position: fixed;
+    inset: 4% 6% 170px;
+    z-index: 4;
+    overflow: auto;
+    background: #f3ead8;
+    color: #231a10;
+    border: 10px solid #7a5232;
+    border-radius: 8px;
+    padding: 12px;
+    user-select: none;
+    touch-action: pan-y
+}
+
+#shop h2 {
+    margin: 0 0 6px
+}
+
+.note {
+    font-weight: 800;
+    min-height: 44px
+}
+
+#shop div {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+    gap: 10px
+}
+
+#shop div button {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    text-align: left;
+    min-height: 90px;
+    background: #fff;
+    color: #231a10;
+    border-bottom: 8px solid #5a3a20;
+    margin: 0
+}
+
+#shop .books button {
+    min-height: 170px;
+    color: #ffe9b0;
+    border-left: 8px solid #0005
+}
+
+#shop i {
+    font-weight: 400;
+    font-size: 12px
+}
+
+#wait {
+    position: fixed;
+    left: 50%;
+    transform: translateX(-50%);
+    bottom: 10px;
+    z-index: 2;
+    text-align: center;
+    width: min(560px, 60vw);
+    text-shadow: 0 1px 4px #000
+}
+
+#pass {
+    position: fixed;
+    right: 10px;
+    top: 10px;
+    z-index: 2;
+    background: #f3ead8;
+    color: #231a10;
+    padding: 8px 12px;
+    border-left: 6px dashed #7a5232;
+    font-size: 12px;
+    width: 170px
+}
+
+#hint {
+    position: fixed;
+    left: 50%;
+    transform: translateX(-50%);
+    top: 92px;
+    z-index: 3;
+    background: #ffd21f;
+    color: #0d1a20;
+    font-weight: 800;
+    padding: 8px 14px;
+    border-radius: 20px;
+    width: max-content;
+    max-width: 80vw;
+    text-align: center
+}
+
+.ticket {
+    background: #f3ead8;
+    color: #231a10;
+    padding: 10px 14px;
+    border-left: 8px dashed #7a5232;
+    margin-bottom: 8px
+}
+
+.ticket h2,
+.ticket h3 {
+    margin: 0 0 6px
+}
+
+@media(max-width:800px) {
+    #pass {
+        font-size: 10px;
+        width: 120px;
+        top: auto;
+        bottom: 175px
+    }
+}
+
+#phonecard {
+    position: fixed;
+    right: 24px;
+    top: 130px;
+    z-index: 3;
+    width: 170px;
+    background: #10151a;
+    border: 7px solid #000;
+    border-radius: 26px;
+    padding: 22px 12px 40px
+}
+
+#phonecard b,
+#phonecard small {
+    display: block;
+    margin: 6px 0
+}
+
+#phonecard small {
+    color: #8fd0ff
+}
+
+@keyframes shake {
+    0%,
+    100% {
+        rotate: -7deg
+    }
+
+    50% {
+        rotate: 7deg
+    }
+}
+
+#watch.late {
+    scale: 1.6;
+    transform-origin: 0 100%;
+    animation: shake .18s infinite;
+    filter: drop-shadow(0 0 10px #ff3b30)
+}
+
+@media(prefers-reduced-motion:reduce) {
+    #watch.late {
+        animation: none
+    }
+}
+
+#vig {
+    z-index: 1;
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background: radial-gradient(transparent 45%, #4a0505);
+    opacity: 0
+}
+
+#mood {
+    position: fixed;
+    left: 14px;
+    bottom: 170px;
+    font-weight: 800;
+    text-shadow: 0 1px 4px #000, 0 0 8px #000
+}
+
+#menu {
+    top: auto !important;
+    bottom: 150px;
+    transform: translateX(-50%) !important
+}
+
+@media(max-width:700px) {
+    #bag {
+        transform: scale(.7);
+        transform-origin: 100% 100%
+    }
+
+    #watch {
+        transform: scale(.8);
+        transform-origin: 0 100%
+    }
+}
+
+[hidden] {
+    display: none !important
+}
